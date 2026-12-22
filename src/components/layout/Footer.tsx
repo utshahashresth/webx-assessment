@@ -1,9 +1,12 @@
 "use client";
 
+import { Icon } from "@iconify/react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Particles from "@/components/ui/Particles";
 import ProtectedEmail from "@/components/ui/ProtectedEmail";
+import { navLinks } from "@/data/navigation";
 import { useInView, usePlayWhenVisible } from "@/hooks/useInView";
 
 export default function Footer() {
@@ -33,13 +36,36 @@ export default function Footer() {
         className={`fixed bottom-0 left-0 z-0 w-full text-white select-none overflow-hidden bg-black flex flex-col pt-16`}
       >
         <div className="pad-x flex-1 flex flex-col justify-between">
-          <div className="grid grid-cols-1 xl:grid-cols-[2fr_1fr] gap-12 md:gap-4 xl:gap-8 items-start w-full">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[2fr_1fr_1fr] gap-12 md:gap-4 xl:gap-8 items-start w-full">
             <div className="hidden xl:flex flex-col space-y-6 max-w-[90%]">
               <h2 className="text-2xl xl:text-[2vw] text-white tracking-tight">
                 See how we can help your hotel grow.
                 <br className="hidden xl:block" />
                 Get in touch today.
               </h2>
+              <div className="pt-2">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-3 border border-white px-5 py-3 text-xs xl:text-[0.8vw] font-semibold tracking-widest uppercase bg-transparent hover:bg-white hover:text-black transition-all duration-300"
+                >
+                  <span>Contact Us</span>
+                  <Icon icon="mdi:arrow-top-right" className="size-4 xl:size-[1vw]" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-x-12 text-center md:text-left">
+              {[0, 1].map((column) => (
+                <div key={column} className="flex flex-col gap-4">
+                  {navLinks
+                    .filter((_, i) => i % 2 === column)
+                    .map((link) => (
+                      <Link key={link.href} href={link.href} className="text-zinc-400 hover:text-white transition-colors duration-200 text-[15px] xl:text-[1vw] font-medium">
+                        {link.name}
+                      </Link>
+                    ))}
+                </div>
+              ))}
             </div>
 
             <div className="flex flex-col gap-4 text-center md:text-right md:justify-self-end">
