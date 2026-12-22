@@ -1,19 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { hasEnteredIntro, isAudioOn, onAudioChange, setAudioOn } from "@/lib/audio";
 
 export default function AudioToggle({ iconClassName }: { iconClassName: string }) {
-  const pathname = usePathname();
   const audioRef = useRef<HTMLAudioElement>(null);
   const [on, setOn] = useState(false);
 
-  // Resume a saved "on", but on the home page only after the intro was clicked through.
+  // Resume a saved "on", but only after the intro was clicked through.
   useEffect(() => {
-    if (isAudioOn() && (pathname !== "/" || hasEnteredIntro())) setOn(true);
-  }, [pathname]);
+    if (isAudioOn() && hasEnteredIntro()) setOn(true);
+  }, []);
 
   useEffect(
     () =>

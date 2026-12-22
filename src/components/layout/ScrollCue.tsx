@@ -1,11 +1,9 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 
 export default function ScrollCue({ hidden }: { hidden: boolean }) {
-  const pathname = usePathname();
   const ref = useRef<HTMLDivElement>(null);
   const [scrolling, setScrolling] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
@@ -34,9 +32,9 @@ export default function ScrollCue({ hidden }: { hidden: boolean }) {
       clearTimeout(idle);
       clearTimeout(first);
     };
-  }, [pathname]);
+  }, []);
 
-  const invisible = hidden || scrolling || atEnd || pathname === "/contact" || pathname === "/gallery";
+  const invisible = hidden || scrolling || atEnd;
 
   useEffect(() => {
     gsap.to(ref.current, {
