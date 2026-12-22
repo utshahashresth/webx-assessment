@@ -82,7 +82,8 @@ export default function StatueScene() {
   const small = useSmallerDevice();
   return (
     <div className="fixed inset-0 z-0 bg-black">
-      <Canvas camera={{ position: [0, 0, small ? 5 : 4], fov: 45 }} gl={{ antialias: true, alpha: true }}>
+      {/* Phones render at up to 1.5x: their 3x screens otherwise cost 4x the fill rate of a laptop. */}
+      <Canvas camera={{ position: [0, 0, small ? 5 : 4], fov: 45 }} dpr={small ? [1, 1.5] : [1, 2]} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
         <hemisphereLight color="#384353" groundColor="#0a0a0c" intensity={1.2} />
         <ambientLight color="#ffffff" intensity={0.5} />
         <directionalLight position={[0, 2, 4]} intensity={1.2} color="#ffffff" />

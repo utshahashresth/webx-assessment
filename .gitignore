@@ -3,3 +3,8 @@ node_modules
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+# Local-only notes (kept on disk, not pushed)
+SITE_SPEC.md
+AGENTS.md
+CLAUDE.md

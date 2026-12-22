@@ -24,7 +24,7 @@
 }
 
 @theme {
-  /* Jost is deliberately not loaded: see SITE_SPEC.md, quirk 1. */
+  /* Jost is deliberately not loaded, matching the original site (body falls back to system sans-serif). */
   --font-sans: "Jost", sans-serif;
 }
 
@@ -64,4 +64,13 @@ html, body, * {
 @keyframes beam-flow {
   from { stroke-dashoffset: 120; }
   to { stroke-dashoffset: 0; }
+}
+
+/* Review quotes type in one letter at a time (0.01s fade, staggered inline). */
+.letter-in {
+  animation: letter-in 0.01s ease-out both;
+}
+@keyframes letter-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

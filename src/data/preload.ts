@@ -17,6 +17,9 @@ export const criticalAssets = [
   "/images/room/double-bedroom-suite-1.webp",
 ];
 
+/** Critical assets for other pages: on phones they leave the intro and join the background queue. */
+export const offHomeAssets = ["/models/warrior-transformed.glb", "/videos/wellness-video-1.mp4"];
+
 /** Fetched quietly, two at a time, once the intro is out of the way. */
 export const backgroundAssets = [
   "/audios/bgm.mp3",

@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/ui/Button";
-import { backgroundAssets, criticalAssets } from "@/data/preload";
+import { backgroundAssets, criticalAssets, offHomeAssets } from "@/data/preload";
 import { markIntroEntered, setAudioOn } from "@/lib/audio";
 import { ScrollTrigger } from "@/lib/gsap";
 import { useLenis } from "./LenisProvider";
@@ -45,11 +45,24 @@ async function load(url: string, onProgress: (percent: number) => void) {
   onProgress(100);
 }
 
+const isSmallDevice = () => window.matchMedia("(max-width: 1024px)").matches;
+
+/** Data Saver or a 2G/3G link: don't spend the visitor's data on pages they may never open. */
+function onConstrainedNetwork() {
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  return Boolean(connection?.saveData || /(^|-)(2g|3g)$/.test(connection?.effectiveType ?? ""));
+}
+
+/** On phones the intro only waits for what the home page shows; the rest moves to the background queue. */
+function introAssets() {
+  return isSmallDevice() ? criticalAssets.filter((url) => !offHomeAssets.includes(url)) : criticalAssets;
+}
+
 let backgroundStarted = false;
 function loadInBackground() {
-  if (backgroundStarted) return;
+  if (backgroundStarted || onConstrainedNetwork()) return;
   backgroundStarted = true;
-  const queue = [...backgroundAssets];
+  const queue = [...(isSmallDevice() ? offHomeAssets : []), ...backgroundAssets];
   const worker = async () => {
     for (let url = queue.shift(); url; url = queue.shift()) await load(url, () => {});
   };
@@ -120,14 +133,15 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     if (seenRecently()) return;
-    progress.current = criticalAssets.map(() => 0);
-    criticalAssets.forEach((url, i) => {
+    const assets = introAssets();
+    progress.current = assets.map(() => 0);
+    assets.forEach((url, i) => {
       void load(url, (percent) => {
         progress.current[i] = percent;
       });
     });
     const timer = setInterval(() => {
-      const loaded = Math.round(progress.current.reduce((sum, n) => sum + n, 0) / criticalAssets.length);
+      const loaded = Math.round(progress.current.reduce((sum, n) => sum + n, 0) / assets.length);
       setCount((current) => Math.min(100, current + 1, Math.max(current, loaded)));
     }, 20);
     return () => clearInterval(timer);

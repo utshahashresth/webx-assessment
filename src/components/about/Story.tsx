@@ -1,4 +1,5 @@
 import Image from "next/image";
+import LoopVideo from "@/components/ui/LoopVideo";
 
 const splitClass = "bg-black text-white relative select-none px-0 py-0 grid grid-cols-1 lg:grid-cols-2 min-h-screen items-stretch overflow-hidden";
 const bodyClass = "text-[4vw] md:text-[2.2vw] xl:text-[1.1vw] text-zinc-400 tracking-wide leading-relaxed";
@@ -99,7 +100,7 @@ export function Mountains() {
   return (
     <section className="bg-black relative flex justify-center items-center h-screen">
       <div className="absolute inset-0">
-        <video src="/videos/mountain-1.mp4" loop autoPlay muted playsInline className="pointer-events-none object-cover w-full h-full" />
+        <LoopVideo src="/videos/mountain-1.mp4" className="pointer-events-none object-cover w-full h-full" />
         <div className="absolute inset-0 bg-linear-to-b from-black via-black/10 to-black" />
       </div>
       <div className="w-full relative z-10 pad-x">

@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Particles from "@/components/ui/Particles";
 import { navLinks } from "@/data/navigation";
+import { useInView, usePlayWhenVisible } from "@/hooks/useInView";
 
 const videoFor = (pathname: string) => {
   if (["/", "/room", "/about"].includes(pathname)) return "/videos/golden.mp4";
@@ -16,8 +17,13 @@ const videoFor = (pathname: string) => {
 export default function Footer() {
   const pathname = usePathname();
   const ref = useRef<HTMLElement>(null);
+  const spacer = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
   const [height, setHeight] = useState(0);
   const inFlow = pathname === "/history";
+  // A fixed footer always "intersects" the viewport, so watch the spacer that uncovers it instead.
+  const visible = useInView(inFlow ? ref : spacer);
+  usePlayWhenVisible(video, visible);
   const absent = pathname === "/gallery" || pathname === "/contact";
 
   useEffect(() => {
@@ -33,7 +39,7 @@ export default function Footer() {
   return (
     <>
       {/* The footer is fixed behind the page; this space lets the page scroll off it. */}
-      {!inFlow && <div style={{ height }} className="w-full pointer-events-none bg-transparent" />}
+      {!inFlow && <div ref={spacer} style={{ height }} className="w-full pointer-events-none bg-transparent" />}
       <footer
         id="footer"
         ref={ref}
@@ -90,7 +96,7 @@ export default function Footer() {
                     {[0, 1, 2, 3].map((n) => (
                       <div key={n} className="absolute top-0 left-1/2 -translate-x-1/2 bg-linear-to-r from-transparent via-white to-transparent h-px w-[120%]" />
                     ))}
-                    <Particles />
+                    <Particles paused={!visible} />
                   </div>
                 </div>
               </a>
@@ -102,7 +108,7 @@ export default function Footer() {
           className="relative w-full h-[15vh] sm:h-[22vh] md:h-[20vh] lg:h-[38vh] xl:h-[45vh] bg-black overflow-hidden flex items-end justify-center pointer-events-none mt-auto"
           style={{ transform: "translate3d(0, 0, 0)", WebkitMaskImage: "-webkit-radial-gradient(white, black)" }}
         >
-          <video src={videoFor(pathname)} autoPlay loop muted playsInline preload="auto" className="absolute inset-0 w-full h-full object-cover" />
+          <video ref={video} src={videoFor(pathname)} autoPlay loop muted playsInline preload="auto" className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-[-2px] bg-black text-white mix-blend-multiply flex items-end justify-center">
             <span className="text-[21vw] font-[Luxia-Display] font-black tracking-wide leading-[0.75] text-center block w-full uppercase">KIRANT</span>
           </div>

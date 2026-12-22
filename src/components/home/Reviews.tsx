@@ -40,9 +40,10 @@ export default function Reviews() {
           <div key={active}>
             <p aria-label={review.quote} className="text-[4vw] md:text-[2.2vw] xl:text-[1.5vw] leading-relaxed text-white/95">
               {review.quote.split("").map((letter, i) => (
-                <motion.span key={i} aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.01, delay: 0.004 * i }}>
+                // Plain CSS per letter: ~300 Motion components per review stalled phones.
+                <span key={i} aria-hidden="true" className="letter-in" style={{ animationDelay: `${0.004 * i}s` }}>
                   {letter}
-                </motion.span>
+                </span>
               ))}
             </p>
             <div className="mt-8">
