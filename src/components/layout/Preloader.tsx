@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/ui/Button";
 import { backgroundAssets, criticalAssets, offHomeAssets } from "@/data/preload";
@@ -26,8 +26,29 @@ function seenRecently() {
   }
 }
 
+/**
+ * Warms an image exactly as a full-bleed <Image fill> requests it: same optimized srcset, so the
+ * browser picks the same size for this screen and the page later reads it straight from cache.
+ */
+function loadImage(url: string) {
+  const { props } = getImageProps({ src: url, alt: "", fill: true });
+  return new Promise<void>((resolve) => {
+    const image = new window.Image();
+    image.onload = image.onerror = () => resolve();
+    if (props.sizes) image.sizes = props.sizes;
+    if (props.srcSet) image.srcset = props.srcSet;
+    image.src = props.src;
+    setTimeout(resolve, 15000);
+  });
+}
+
 /** Downloads a file, reporting 0-100. A failure counts as done so the intro can't get stuck. */
 async function load(url: string, onProgress: (percent: number) => void) {
+  if (/\.(webp|png|jpe?g)$/.test(url)) {
+    await loadImage(url);
+    onProgress(100);
+    return;
+  }
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
     const total = Number(response.headers.get("content-length"));

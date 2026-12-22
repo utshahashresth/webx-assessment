@@ -63,7 +63,8 @@ export function Stats() {
 export function Meditation() {
   return (
     <div className="h-dvh relative">
-      <Image src="/images/wellness/meditation-1.webp" alt="meditation" fill className="object-cover object-center" />
+      {/* Eager: Safari's lazy loading starts this full-screen image too late, so it popped in on phones. */}
+      <Image src="/images/wellness/meditation-1.webp" alt="meditation" fill loading="eager" className="object-cover object-center" />
       <div className="absolute inset-0 z-10 bg-black/30" />
     </div>
   );

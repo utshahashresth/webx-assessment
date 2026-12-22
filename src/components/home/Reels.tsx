@@ -109,6 +109,8 @@ export default function Reels() {
                     videos.current[i] = node;
                   }}
                   src={src}
+                  // Buffer the reel on screen and its neighbours so a swipe starts instantly; the rest wait.
+                  preload={distance <= 1 ? "auto" : "metadata"}
                   playsInline
                   muted={muted}
                   onEnded={isActive ? next : undefined}

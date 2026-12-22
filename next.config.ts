@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The original serves its pre-compressed webp files directly.
-  images: { unoptimized: true },
+  images: {
+    // Resize per device: phones get ~1080px webp instead of the 2752px originals.
+    formats: ["image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 31,
+  },
   turbopack: { root: __dirname },
 };
 
