@@ -46,7 +46,7 @@ export default function Footer() {
               <div className="pt-2">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-3 border border-white px-5 py-3 text-xs xl:text-[0.8vw] font-semibold tracking-widest uppercase bg-transparent hover:bg-white hover:text-black transition-all duration-300"
+                  className="inline-flex items-center gap-3 border border-white/40 hover:border-white px-5 py-3 text-xs xl:text-[0.8vw] font-semibold tracking-widest uppercase bg-transparent hover:bg-white hover:text-black transition-all duration-300"
                 >
                   <span>Contact Us</span>
                   <Icon icon="mdi:arrow-top-right" className="size-4 xl:size-[1vw]" />

@@ -46,7 +46,7 @@ export default function Hero() {
         });
       };
 
-      ScrollTrigger.create({
+      const trigger = ScrollTrigger.create({
         trigger: section.current,
         start: "top top",
         end: "+=180%",
@@ -66,12 +66,49 @@ export default function Hero() {
           }
         },
       });
+
+      // Touch: once a native swipe starts it can't be cancelled, and Lenis drops the locked
+      // scroll in favour of it, so the snap lagged behind the finger. Claim the swipe on its
+      // first move instead, only on the hero and only at its two rest points.
+      let touchStart: { x: number; y: number } | null = null;
+      const onTouchStart = (event: TouchEvent) => {
+        const inHero = section.current?.contains(event.target as Node);
+        touchStart = inHero ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+      };
+      const onTouchMove = (event: TouchEvent) => {
+        if (travelling) {
+          if (event.cancelable) event.preventDefault();
+          return;
+        }
+        if (!touchStart || !event.cancelable) return;
+        const dx = event.touches[0].clientX - touchStart.x;
+        const dy = event.touches[0].clientY - touchStart.y;
+        if (dy === 0 || Math.abs(dx) > Math.abs(dy)) return;
+        const scroll = window.scrollY;
+        if (dy < 0 && Math.abs(scroll - trigger.start) <= 2) {
+          event.preventDefault();
+          timeline.play();
+          travelTo(trigger.end);
+        } else if (dy > 0 && Math.abs(scroll - trigger.end) <= 2) {
+          event.preventDefault();
+          timeline.reverse();
+          travelTo(trigger.start);
+        }
+        touchStart = null;
+      };
+      // Capture phase so this runs before Lenis's own window listener sees the move.
+      window.addEventListener("touchstart", onTouchStart, { passive: true, capture: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: false, capture: true });
+      return () => {
+        window.removeEventListener("touchstart", onTouchStart, { capture: true });
+        window.removeEventListener("touchmove", onTouchMove, { capture: true });
+      };
     },
     { scope: section },
   );
 
   return (
-    <section ref={section} className="h-dvh w-full relative overflow-hidden bg-black z-10">
+    <section ref={section} className="h-dvh max-lg:h-lvh w-full relative overflow-hidden bg-black z-10">
       {images.map((src, i) => (
         <div
           key={src}
