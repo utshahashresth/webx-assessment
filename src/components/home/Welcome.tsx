@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Button from "@/components/ui/Button";
 import { stats } from "@/data/home";
 
 export function Intro() {
@@ -31,6 +32,7 @@ export function Welcome() {
               From our architectural spaces that honor local craft to our meticulously designed culinary and wellness journeys, we invite you to immerse yourself in a legacy of warmth and unforgettable elegance.
             </p>
           </div>
+          <Button label="About Us" href="/about" />
         </div>
         <div className="relative">
           <Image src="/images/home/reception-3.webp" alt="reception image" fill className="object-cover" />
