@@ -45,7 +45,9 @@ export default function AudioToggle({ iconClassName }: { iconClassName: string }
       <button onClick={() => setAudioOn(!on)} aria-label={on ? "Mute Audio" : "Unmute Audio"}>
         <Image src={on ? "/icons/volume.png" : "/icons/mute.png"} alt="sound-bar" width={32} height={32} className={`size-[6vw] md:size-[3vw] xl:size-[1.2vw] ${iconClassName}`} />
       </button>
-      <audio ref={audioRef} src="/audios/bgm.mp3" loop preload="auto" />
+      <audio ref={audioRef} src="/audios/bgm.mp3" loop preload="auto">
+        Your browser does not support the audio element.
+      </audio>
     </div>
   );
 }

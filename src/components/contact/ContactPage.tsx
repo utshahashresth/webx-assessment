@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useState } from "react";
+import ProtectedEmail from "@/components/ui/ProtectedEmail";
 import { useSmallerDevice } from "@/hooks/useSmallerDevice";
 
 const empty = { name: "", phone: "", email: "", guests: "1", topic: "general info", comments: "" };
@@ -124,7 +125,11 @@ export default function ContactPage() {
                 </button>
               </form>
               <p className="text-center text-[3vw] md:text-[1.8vw] xl:text-[0.8vw] text-zinc-600 font-light">
-                Prefer direct contact? Call us at <span className="text-zinc-400 font-normal">9876543210</span> or email <span className="text-zinc-400 font-normal">contact@kirant.com</span>.
+                Prefer direct contact? Call us at <span className="text-zinc-400 font-normal">9876543210</span> or email{" "}
+                <span className="text-zinc-400 font-normal">
+                  <ProtectedEmail />
+                </span>
+                .
               </p>
             </div>
           </div>

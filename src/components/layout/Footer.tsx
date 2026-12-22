@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Particles from "@/components/ui/Particles";
+import ProtectedEmail from "@/components/ui/ProtectedEmail";
 import { navLinks } from "@/data/navigation";
 import { useInView, usePlayWhenVisible } from "@/hooks/useInView";
 
@@ -76,7 +77,9 @@ export default function Footer() {
               <span className="text-white font-semibold xl:text-[1vw] tracking-widest uppercase">Connect</span>
               <div className="text-zinc-400 space-y-1.5 text-sm md:text-base xl:text-[1vw] font-light leading-relaxed">
                 <p>Nuwakot, Nepal</p>
-                <p>contact@kirant.com</p>
+                <p>
+                  <ProtectedEmail />
+                </p>
                 <p>+977 9876543210</p>
               </div>
             </div>
